@@ -4,17 +4,6 @@ using AdminApi.IServices;
 using AdminApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("FrontendPolicy", policy =>
-    {
-        policy.WithOrigins("http://localhost:5173")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
-    });
-});
-
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -24,9 +13,6 @@ builder.Services.AddScoped<IPlatformUserService, PlatformUserService>();
 builder.Services.AddScoped<IAuditLogService, AuditLogService>();
 
 var app = builder.Build();
-
-app.UseCors("FrontendPolicy");
-
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
