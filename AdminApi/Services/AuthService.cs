@@ -60,4 +60,32 @@ public class AuthService : IAuthService
             Role = account.Role
         };
     }
+
+    public async Task<bool> ChangePasswordAsync(int accountId, ChangePasswordDto request)
+    {
+        var account = await _context.AuthAccounts.FirstOrDefaultAsync(x => x.Id == accountId);
+        if (account is null || string.IsNullOrWhiteSpace(request.NewPassword) ||
+            request.NewPassword.Length < 6)
+            return false;
+
+        if (!_passwordService.VerifyPassword(account.Email, request.CurrentPassword, account.PasswordHash))
+            return false;
+
+        account.PasswordHash = _passwordService.HashPassword(account.Email, request.NewPassword);
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<bool> ResetPasswordAsync(int accountId, ResetPasswordDto request)
+    {
+        var account = await _context.AuthAccounts.FirstOrDefaultAsync(x => x.Id == accountId);
+        if (account is null || string.IsNullOrWhiteSpace(request.NewPassword) ||
+            request.NewPassword.Length < 6)
+            return false;
+
+        account.PasswordHash = _passwordService.HashPassword(account.Email, request.NewPassword);
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
 }
