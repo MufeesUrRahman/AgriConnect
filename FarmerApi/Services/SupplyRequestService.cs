@@ -3,76 +3,22 @@ using FarmerApi.Data;
 using FarmerApi.DTOs;
 using FarmerApi.Entities;
 using FarmerApi.IServices;
-
 namespace FarmerApi.Services;
-
 public class SupplyRequestService : ISupplyRequestService
 {
     private readonly FarmerDbContext _context;
     public SupplyRequestService(FarmerDbContext context) => _context = context;
-
-    public async Task<List<SupplyRequestDto>> GetAllAsync() => await _context.Set<SupplyRequest>()
-        .Select(entity => new SupplyRequestDto
-        {
-            Id = entity.Id,
-            FarmerId = entity.FarmerId,
-            ItemName = entity.ItemName,
-            Quantity = entity.Quantity,
-            DeliveryLocation = entity.DeliveryLocation,
-            PreferredDate = entity.PreferredDate,
-            Status = entity.Status,
-        }).ToListAsync();
-
-    public async Task<SupplyRequestDto?> GetByIdAsync(int id) => await _context.Set<SupplyRequest>()
-        .Where(entity => entity.Id == id)
-        .Select(entity => new SupplyRequestDto
-        {
-            Id = entity.Id,
-            FarmerId = entity.FarmerId,
-            ItemName = entity.ItemName,
-            Quantity = entity.Quantity,
-            DeliveryLocation = entity.DeliveryLocation,
-            PreferredDate = entity.PreferredDate,
-            Status = entity.Status,
-        }).FirstOrDefaultAsync();
-
-    public async Task<SupplyRequestDto> CreateAsync(SupplyRequestDto dto)
-    {
-        var entity = new SupplyRequest
-        {
-            FarmerId = dto.FarmerId,
-            ItemName = dto.ItemName,
-            Quantity = dto.Quantity,
-            DeliveryLocation = dto.DeliveryLocation,
-            PreferredDate = dto.PreferredDate,
-            Status = dto.Status,
-        };
-        _context.Set<SupplyRequest>().Add(entity);
-        await _context.SaveChangesAsync();
-        dto.Id = entity.Id;
-        return dto;
-    }
-
-    public async Task<bool> UpdateAsync(int id, SupplyRequestDto dto)
-    {
-        var entity = await _context.Set<SupplyRequest>().FindAsync(id);
-        if (entity is null) return false;
-        entity.FarmerId = dto.FarmerId;
-        entity.ItemName = dto.ItemName;
-        entity.Quantity = dto.Quantity;
-        entity.DeliveryLocation = dto.DeliveryLocation;
-        entity.PreferredDate = dto.PreferredDate;
-        entity.Status = dto.Status;
-        await _context.SaveChangesAsync();
-        return true;
-    }
-
-    public async Task<bool> DeleteAsync(int id)
-    {
-        var entity = await _context.Set<SupplyRequest>().FindAsync(id);
-        if (entity is null) return false;
-        _context.Set<SupplyRequest>().Remove(entity);
-        await _context.SaveChangesAsync();
-        return true;
-    }
+    private static SupplyRequestDto Map(SupplyRequest x) => new()
+    { Id=x.Id, FarmerId=x.FarmerId, ItemName=x.ItemName, Quantity=x.Quantity, DeliveryLocation=x.DeliveryLocation, PreferredDate=x.PreferredDate, Status=x.Status };
+    public async Task<List<SupplyRequestDto>> GetAllAsync(int farmerId) =>
+        await _context.Set<SupplyRequest>().Where(x=>x.FarmerId==farmerId).Select(x=>new SupplyRequestDto
+        { Id=x.Id, FarmerId=x.FarmerId, ItemName=x.ItemName, Quantity=x.Quantity, DeliveryLocation=x.DeliveryLocation, PreferredDate=x.PreferredDate, Status=x.Status }).ToListAsync();
+    public async Task<SupplyRequestDto?> GetByIdAsync(int id,int farmerId)
+    { var x=await _context.Set<SupplyRequest>().FirstOrDefaultAsync(x=>x.Id==id&&x.FarmerId==farmerId); return x is null?null:Map(x); }
+    public async Task<SupplyRequestDto> CreateAsync(SupplyRequestDto dto,int farmerId)
+    { var x=new SupplyRequest { FarmerId=farmerId, ItemName=dto.ItemName, Quantity=dto.Quantity, DeliveryLocation=dto.DeliveryLocation, PreferredDate=dto.PreferredDate, Status=string.IsNullOrWhiteSpace(dto.Status)?"Pending":dto.Status }; _context.Add(x); await _context.SaveChangesAsync(); return Map(x); }
+    public async Task<bool> UpdateAsync(int id,SupplyRequestDto dto,int farmerId)
+    { var x=await _context.Set<SupplyRequest>().FirstOrDefaultAsync(x=>x.Id==id&&x.FarmerId==farmerId); if(x is null)return false; x.ItemName=dto.ItemName; x.Quantity=dto.Quantity; x.DeliveryLocation=dto.DeliveryLocation; x.PreferredDate=dto.PreferredDate; await _context.SaveChangesAsync(); return true; }
+    public async Task<bool> DeleteAsync(int id,int farmerId)
+    { var x=await _context.Set<SupplyRequest>().FirstOrDefaultAsync(x=>x.Id==id&&x.FarmerId==farmerId); if(x is null)return false; _context.Remove(x); await _context.SaveChangesAsync(); return true; }
 }
