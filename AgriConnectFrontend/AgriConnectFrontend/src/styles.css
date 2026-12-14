@@ -6,3 +6,118 @@
 .auth-submit{background:#1b5d52!important;color:#fff!important;min-height:43px;font-size:12px!important;opacity:1!important}.auth-submit:disabled{opacity:.7!important}.modal label{display:grid;gap:7px;color:#61766b;font-size:11px;font-weight:700}.modal input{min-height:42px;border:1px solid #dce8e0;border-radius:8px;padding:0 12px;font:inherit}.switch-role:hover{background:#2a5b52;color:#fff}
 
 .auth-submit{background:#1b5d52!important;color:#fff!important;min-height:43px;font-size:12px!important;opacity:1!important}.auth-submit:disabled{opacity:.7!important}.account-form{padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.account-form label{display:grid;gap:7px;font-size:11px;font-weight:700;color:#61766b}.account-form input,.account-form select{height:42px;border:1px solid #dce8e0;border-radius:8px;padding:0 11px}.account-form button{align-self:end;min-height:42px}@media(max-width:700px){.account-form{grid-template-columns:1fr}}
+
+
+/* AgriConnect identity refresh: midnight navy + lagoon teal + citrus */
+:root {
+  --brand-navy: #10243d;
+  --brand-blue: #174b72;
+  --brand-teal: #08a6a0;
+  --brand-cyan: #55d6ce;
+  --brand-citrus: #c6e85b;
+  --ink: #172b43;
+  --muted: #718397;
+}
+.app {
+  --accent: var(--brand-teal);
+  --accent-dark: #087d7b;
+  --soft: #e4f6f5;
+  color: var(--ink);
+}
+.app.theme-blue, .app.theme-gold, .app.theme-dark, .app.theme-mint {
+  --accent: var(--brand-teal);
+  --accent-dark: #087d7b;
+  --soft: #e4f6f5;
+}
+.sidebar {
+  background: linear-gradient(180deg, #10243d 0%, #153a58 100%);
+  color: #e4f0f7;
+}
+.brand { padding: 0 7px 25px; }
+.brand-logo {
+  display: block;
+  width: 205px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 9px;
+  padding: 3px 5px;
+}
+.workspace {
+  background: #1b3e5b;
+  border-color: #315a75;
+}
+.workspace-dot, .status-dot { background: var(--brand-cyan); box-shadow: 0 0 0 4px #55d6ce20; }
+.nav-label { color: #91b3c8; }
+.sidebar nav button, .switch-role { color: #c0d3e0; }
+.sidebar nav button:hover, .sidebar nav button.active,
+.switch-role:hover { background: #1e506b; color: #fff; }
+.sidebar nav button.active i { background: var(--brand-cyan); }
+.help-card { background: #183c59; border-color: #315b75; }
+.help-icon, .avatar { background: #dff7f3; color: #087d7b; }
+.profile-mini { border-color: #31536b; }
+.profile-mini b { color: #f5fbff; }
+.profile-mini small, .profile-mini>svg { color: #a8c1d1; }
+.topbar { border-color: #e4ebf1; }
+.primary-btn {
+  background: linear-gradient(135deg, #087d7b, #075d78);
+  box-shadow: 0 5px 14px #087d7b20;
+}
+.primary-btn:hover { filter: brightness(1.1); }
+.welcome-card {
+  background: linear-gradient(115deg, #10243d 0%, #174b72 72%, #087d7b 100%);
+}
+.welcome-kicker { color: #8ce5df; }
+.welcome-card h2 em { color: var(--brand-citrus); }
+.welcome-art {
+  background: linear-gradient(135deg, #15516b, #08a6a0);
+}
+.sun { background: #c6e85b; }
+.hill-a { background: #168c89; }
+.hill-b { background: #54bdb0; }
+.page-heading h1, .section-head h3, .table-title h3 { color: #172b43; }
+.eyebrow { color: #078c8b; }
+.stat-card, .module-card, .table-card { border-color: #e2ebf1; }
+.stat-icon, .module-icon { background: #e4f6f5; color: #078c8b; }
+.stat-icon.blue { background: #e8f1f8; color: #27658d; }
+.stat-icon.gold { background: #f3f5df; color: #83972d; }
+.id-cell { color: #087d7b; }
+.pill.good { background: #e3f6f1; color: #087d72; }
+.row-actions button:hover { background: #e4f6f5; color: #087d7b; }
+.note-panel { background: #eaf6f7; border-color: #d8ecee; color: #276c7a; }
+.auth-shell {
+  background:
+    radial-gradient(circle at 12% 15%, #d9f5f2 0, transparent 31%),
+    radial-gradient(circle at 88% 85%, #e8f2d0 0, transparent 28%),
+    #f3f7fb;
+}
+.auth-card {
+  border: 1px solid #dce8ef;
+  border-radius: 22px;
+  box-shadow: 0 24px 80px #10243d18;
+}
+.auth-brand { padding: 0 0 25px; }
+.auth-brand .brand-logo { width: 255px; background: #fff; }
+.auth-card h1 { color: #10243d; }
+.auth-subtitle { color: #718397; }
+.role-picker button { border-color: #dce8ef; background: #f7fafc; color: #526b80; }
+.role-picker button.selected {
+  border-color: #08a6a0;
+  background: #e4f6f5;
+  color: #075f65;
+}
+.auth-form label { color: #405a70; }
+.auth-form input { border-color: #d8e4ec; }
+.auth-form input:focus {
+  border-color: #08a6a0;
+  box-shadow: 0 0 0 3px #08a6a01c;
+}
+.auth-submit, .auth-submit:disabled {
+  background: linear-gradient(135deg, #087d7b, #075d78) !important;
+  color: #fff !important;
+}
+.auth-foot { border-color: #e7eef3; color: #8293a3; }
+@media (max-width: 680px) {
+  .brand-logo { width: 190px; }
+}
