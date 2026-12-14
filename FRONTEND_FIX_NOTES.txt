@@ -1,0 +1,14 @@
+AgriConnect frontend fixes
+==========================
+
+1. Repaired text encoding in the dashboard heading, separators, symbols and crop emojis.
+   The heading now displays: Good day. Let’s grow.
+2. Updated frontend API error handling to show the response body/message from the API.
+   This helps distinguish authorization failures (403) from server/database exceptions (500).
+
+Important:
+- This package does not claim to fix backend 403/500 responses. Those require the actual
+  API response details and the exception output from the relevant API terminal.
+- After extracting, run npm.cmd install (if node_modules is absent), then npm.cmd run dev.
+- Keep the existing local appsettings/JWT configuration and database connection settings.
+- Do not share JWT signing keys, passwords, or full connection strings in screenshots.
