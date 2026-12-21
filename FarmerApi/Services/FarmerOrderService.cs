@@ -1,82 +1,13 @@
 using Microsoft.EntityFrameworkCore;
-using FarmerApi.Data;
-using FarmerApi.DTOs;
-using FarmerApi.Entities;
-using FarmerApi.IServices;
-
+using FarmerApi.Data; using FarmerApi.DTOs; using FarmerApi.Entities; using FarmerApi.IServices;
 namespace FarmerApi.Services;
-
 public class FarmerOrderService : IFarmerOrderService
 {
-    private readonly FarmerDbContext _context;
-    public FarmerOrderService(FarmerDbContext context) => _context = context;
-
-    public async Task<List<FarmerOrderDto>> GetAllAsync() => await _context.Set<FarmerOrder>()
-        .Select(entity => new FarmerOrderDto
-        {
-            Id = entity.Id,
-            FarmerId = entity.FarmerId,
-            SupplierId = entity.SupplierId,
-            QuotationId = entity.QuotationId,
-            ItemName = entity.ItemName,
-            Quantity = entity.Quantity,
-            TotalPrice = entity.TotalPrice,
-            Status = entity.Status,
-        }).ToListAsync();
-
-    public async Task<FarmerOrderDto?> GetByIdAsync(int id) => await _context.Set<FarmerOrder>()
-        .Where(entity => entity.Id == id)
-        .Select(entity => new FarmerOrderDto
-        {
-            Id = entity.Id,
-            FarmerId = entity.FarmerId,
-            SupplierId = entity.SupplierId,
-            QuotationId = entity.QuotationId,
-            ItemName = entity.ItemName,
-            Quantity = entity.Quantity,
-            TotalPrice = entity.TotalPrice,
-            Status = entity.Status,
-        }).FirstOrDefaultAsync();
-
-    public async Task<FarmerOrderDto> CreateAsync(FarmerOrderDto dto)
-    {
-        var entity = new FarmerOrder
-        {
-            FarmerId = dto.FarmerId,
-            SupplierId = dto.SupplierId,
-            QuotationId = dto.QuotationId,
-            ItemName = dto.ItemName,
-            Quantity = dto.Quantity,
-            TotalPrice = dto.TotalPrice,
-            Status = dto.Status,
-        };
-        _context.Set<FarmerOrder>().Add(entity);
-        await _context.SaveChangesAsync();
-        dto.Id = entity.Id;
-        return dto;
-    }
-
-    public async Task<bool> UpdateAsync(int id, FarmerOrderDto dto)
-    {
-        var entity = await _context.Set<FarmerOrder>().FindAsync(id);
-        if (entity is null) return false;
-        entity.FarmerId = dto.FarmerId;
-        entity.SupplierId = dto.SupplierId;
-        entity.QuotationId = dto.QuotationId;
-        entity.ItemName = dto.ItemName;
-        entity.Quantity = dto.Quantity;
-        entity.TotalPrice = dto.TotalPrice;
-        entity.Status = dto.Status;
-        await _context.SaveChangesAsync();
-        return true;
-    }
-
-    public async Task<bool> DeleteAsync(int id)
-    {
-        var entity = await _context.Set<FarmerOrder>().FindAsync(id);
-        if (entity is null) return false;
-        _context.Set<FarmerOrder>().Remove(entity);
-        await _context.SaveChangesAsync();
-        return true;
-    }
+ private readonly FarmerDbContext _context; public FarmerOrderService(FarmerDbContext context)=>_context=context;
+ private static FarmerOrderDto Map(FarmerOrder x)=>new(){Id=x.Id,FarmerId=x.FarmerId,SupplierId=x.SupplierId,QuotationId=x.QuotationId,ItemName=x.ItemName,Quantity=x.Quantity,TotalPrice=x.TotalPrice,Status=x.Status};
+ public async Task<List<FarmerOrderDto>> GetAllAsync(int farmerId)=>await _context.Set<FarmerOrder>().Where(x=>x.FarmerId==farmerId).Select(x=>new FarmerOrderDto{Id=x.Id,FarmerId=x.FarmerId,SupplierId=x.SupplierId,QuotationId=x.QuotationId,ItemName=x.ItemName,Quantity=x.Quantity,TotalPrice=x.TotalPrice,Status=x.Status}).ToListAsync();
+ public async Task<FarmerOrderDto?> GetByIdAsync(int id,int farmerId){var x=await _context.Set<FarmerOrder>().FirstOrDefaultAsync(x=>x.Id==id&&x.FarmerId==farmerId);return x is null?null:Map(x);}
+ public async Task<FarmerOrderDto> CreateAsync(FarmerOrderDto dto,int farmerId){var x=new FarmerOrder{FarmerId=farmerId,SupplierId=dto.SupplierId,QuotationId=dto.QuotationId,ItemName=dto.ItemName,Quantity=dto.Quantity,TotalPrice=dto.TotalPrice,Status=string.IsNullOrWhiteSpace(dto.Status)?"Pending":dto.Status};_context.Add(x);await _context.SaveChangesAsync();return Map(x);}
+ public async Task<bool> UpdateAsync(int id,FarmerOrderDto dto,int farmerId){var x=await _context.Set<FarmerOrder>().FirstOrDefaultAsync(x=>x.Id==id&&x.FarmerId==farmerId);if(x is null)return false;x.Status=dto.Status;await _context.SaveChangesAsync();return true;}
+ public async Task<bool> DeleteAsync(int id,int farmerId){var x=await _context.Set<FarmerOrder>().FirstOrDefaultAsync(x=>x.Id==id&&x.FarmerId==farmerId);if(x is null)return false;_context.Remove(x);await _context.SaveChangesAsync();return true;}
 }

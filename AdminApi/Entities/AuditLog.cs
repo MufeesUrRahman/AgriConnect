@@ -1,3 +1,4 @@
+
 namespace AdminApi.Entities;
 
 public class AuditLog
@@ -6,6 +7,5 @@ public class AuditLog
     public int UserId { get; set; }
     public string Action { get; set; } = string.Empty;
     public string Details { get; set; } = string.Empty;
-    public DateTime CreatedAt { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

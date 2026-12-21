@@ -36,11 +36,11 @@ public class CropListingService : ICropListingService
             Description = entity.Description,
         }).FirstOrDefaultAsync();
 
-    public async Task<CropListingDto> CreateAsync(CropListingDto dto)
+    public async Task<CropListingDto> CreateAsync(CropListingDto dto, int farmerId)
     {
         var entity = new CropListing
         {
-            FarmerId = dto.FarmerId,
+            FarmerId = farmerId,
             CropName = dto.CropName,
             QuantityKg = dto.QuantityKg,
             PricePerKg = dto.PricePerKg,
@@ -53,11 +53,10 @@ public class CropListingService : ICropListingService
         return dto;
     }
 
-    public async Task<bool> UpdateAsync(int id, CropListingDto dto)
+    public async Task<bool> UpdateAsync(int id, CropListingDto dto, int farmerId)
     {
-        var entity = await _context.Set<CropListing>().FindAsync(id);
+        var entity = await _context.Set<CropListing>().FirstOrDefaultAsync(x => x.Id == id && x.FarmerId == farmerId);
         if (entity is null) return false;
-        entity.FarmerId = dto.FarmerId;
         entity.CropName = dto.CropName;
         entity.QuantityKg = dto.QuantityKg;
         entity.PricePerKg = dto.PricePerKg;
@@ -67,9 +66,9 @@ public class CropListingService : ICropListingService
         return true;
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(int id, int farmerId)
     {
-        var entity = await _context.Set<CropListing>().FindAsync(id);
+        var entity = await _context.Set<CropListing>().FirstOrDefaultAsync(x => x.Id == id && x.FarmerId == farmerId);
         if (entity is null) return false;
         _context.Set<CropListing>().Remove(entity);
         await _context.SaveChangesAsync();

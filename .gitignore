@@ -1,0 +1,12 @@
+**/appsettings.Development.json
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.env
+**/.env.*
+*.user
+*.suo
+**/README_INTEGRATION_UPDATE.md
+**/SECURITY_AND_SETUP.md
+**/AUTHENTICATION_UPDATE_README.md
